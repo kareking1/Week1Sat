@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dr48j5vteglku"]
+
+[ext_resource type="Script" uid="uid://er23rkh2uq47" path="res://Scripts/armor_pickup.gd" id="1_fj8wj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
+radius = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_bhunq"]
+radius = 2.0
+height = 4.0
+
+[node name="ArmorPickup" type="Area2D" unique_id=153118501]
+script = ExtResource("1_fj8wj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1548222793]
+shape = SubResource("CircleShape2D_riqys")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=937322434]
+modulate = Color(0.4117098, 0.59714514, 1, 1)
+mesh = SubResource("SphereMesh_bhunq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

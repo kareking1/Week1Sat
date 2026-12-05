@@ -21,3 +21,21 @@ func _physics_process(delta: float) -> void:
 	if velocity.length() > top_speed: velocity = velocity.limit_length(top_speed)
 	if no_input: velocity /= Vector2(friction, friction)
 	move_and_slide()
+
+func take_damage(amount: int):
+	if current_armor:
+		var diff = current_armor - amount
+		var amount_left = 0
+		if diff < 0:
+			amount_left = -diff
+			current_armor = 0
+		else: current_armor -= amount
+		if amount_left: current_health -= amount_left
+	else:
+		current_health -= amount
+	print(current_armor)
+	print(current_health)
+
+func gain_armor(amount: int):
+	current_armor += amount
+	print(current_armor)

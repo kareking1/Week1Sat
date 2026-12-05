@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cbc4tkoxm1n1v" path="res://aesthetic-minimal-white-grid-pattern-wallpaper.jpg" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bjuqtpu7mfflc" path="res://player_char.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dvbj0d7t7fct3" path="res://basic_enemy.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dr48j5vteglku" path="res://armor_pickup.tscn" id="4_1bvp3"]
 
 [node name="Node2D" type="Node2D" unique_id=288110616]
 
@@ -12,3 +14,18 @@ texture = ExtResource("1_ig7tw")
 
 [node name="PlayerChar" parent="." unique_id=437963434 instance=ExtResource("2_0xm2m")]
 position = Vector2(565, 331)
+
+[node name="BasicEnemy" parent="." unique_id=1503949367 instance=ExtResource("3_h2yge")]
+position = Vector2(118, 333)
+
+[node name="ArmorPickup" parent="." unique_id=153118501 instance=ExtResource("4_1bvp3")]
+position = Vector2(398, 176)
+
+[node name="ArmorPickup2" parent="." unique_id=283099420 instance=ExtResource("4_1bvp3")]
+position = Vector2(777, 450)
+
+[node name="ArmorPickup3" parent="." unique_id=1940721525 instance=ExtResource("4_1bvp3")]
+position = Vector2(267, 598)
+
+[node name="ArmorPickup4" parent="." unique_id=1961197062 instance=ExtResource("4_1bvp3")]
+position = Vector2(745, 127)
