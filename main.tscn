@@ -15,7 +15,7 @@ texture = ExtResource("1_ig7tw")
 [node name="PlayerChar" parent="." unique_id=437963434 instance=ExtResource("2_0xm2m")]
 position = Vector2(565, 331)
 
-[node name="BasicEnemy" parent="." unique_id=1503949367 instance=ExtResource("3_h2yge")]
+[node name="BasicEnemy" parent="." unique_id=1503949367 groups=["Enemy"] instance=ExtResource("3_h2yge")]
 position = Vector2(118, 333)
 
 [node name="ArmorPickup" parent="." unique_id=153118501 instance=ExtResource("4_1bvp3")]
