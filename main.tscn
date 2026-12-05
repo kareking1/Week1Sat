@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://dvbj0d7t7fct3" path="res://basic_enemy.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dr48j5vteglku" path="res://armor_pickup.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://b37kw0cl8bc2n" path="res://shooty_enemy.tscn" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://h0g40mnfgg0t" path="res://enemy_spawn.gd" id="6_7mycd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
+size = Vector2(500, 500)
 
 [node name="Node2D" type="Node2D" unique_id=288110616]
 
@@ -48,3 +52,11 @@ position = Vector2(181, 391)
 
 [node name="BasicEnemy7" parent="." unique_id=2021651455 instance=ExtResource("5_lquwl")]
 position = Vector2(207, 434)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=500292929]
+
+[node name="Radius" type="CollisionShape2D" parent="Area2D" unique_id=311812600]
+position = Vector2(570, 330)
+shape = SubResource("RectangleShape2D_272bh")
+disabled = true
+script = ExtResource("6_7mycd")

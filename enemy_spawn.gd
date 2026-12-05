@@ -2,11 +2,14 @@ extends CollisionShape2D
 
 var spawn_timer = 0.0
 var enemy = preload("res://basic_enemy.tscn")
+var player
 @onready var radius = $"."
 
-
+func _ready() -> void:
+	player = $"../../PlayerChar"
 
 func _process(delta: float) -> void:
+	global_position  = player.global_position
 	spawn_timer += delta
 	if spawn_timer >= 5:
 		spawn_timer = 0.0

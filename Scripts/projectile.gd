@@ -16,7 +16,9 @@ func _on_area_entered(area: Area2D) -> void:
 			area.take_damage(damage)
 			current_pierce += 1
 			if current_pierce >= pierce_cap: queue_free()
-	else:
-		if area.is_in_group("Player"):
-			area.take_damage(1)
-		
+
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if is_enemy_proj and body.is_in_group("Player"):
+		body.take_damage(damage)
