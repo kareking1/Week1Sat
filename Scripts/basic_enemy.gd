@@ -13,7 +13,7 @@ var cooldown_timer = 0
 var velocity = Vector2(0,0)
 
 func _ready() -> void:
-	PlayerNode = get_node("../PlayerChar")
+	PlayerNode = get_node("/root/Node2D/PlayerChar")
 
 func _process(delta: float) -> void:
 	angle = position.angle_to_point(PlayerNode.position)
