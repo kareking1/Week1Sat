@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bjuqtpu7mfflc" path="res://player_char.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dvbj0d7t7fct3" path="res://basic_enemy.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dr48j5vteglku" path="res://armor_pickup.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://b37kw0cl8bc2n" path="res://shooty_enemy.tscn" id="5_lquwl"]
 
 [node name="Node2D" type="Node2D" unique_id=288110616]
 
@@ -12,7 +13,7 @@ position = Vector2(573, 340)
 scale = Vector2(0.192, 0.194)
 texture = ExtResource("1_ig7tw")
 
-[node name="PlayerChar" parent="." unique_id=437963434 instance=ExtResource("2_0xm2m")]
+[node name="PlayerChar" parent="." unique_id=437963434 groups=["Player"] instance=ExtResource("2_0xm2m")]
 position = Vector2(565, 331)
 
 [node name="BasicEnemy" parent="." unique_id=1503949367 instance=ExtResource("3_h2yge")]
@@ -41,3 +42,9 @@ position = Vector2(260, 338)
 
 [node name="BasicEnemy5" parent="." unique_id=1624295940 instance=ExtResource("3_h2yge")]
 position = Vector2(296, 336)
+
+[node name="BasicEnemy6" parent="." unique_id=1823588690 instance=ExtResource("5_lquwl")]
+position = Vector2(181, 391)
+
+[node name="BasicEnemy7" parent="." unique_id=2021651455 instance=ExtResource("5_lquwl")]
+position = Vector2(207, 434)
