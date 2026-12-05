@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://l6t3frbhyqpb"]
+
+[ext_resource type="Script" uid="uid://wpftk8aun8fn" path="res://projectile.gd" id="1_a85iw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_57qmd"]
+
+[node name="Area2D" type="Area2D" unique_id=1101125697]
+script = ExtResource("1_a85iw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=63009731]
+scale = Vector2(0.42, 0.42)
+shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CollisionShape2D" unique_id=480758571]
+self_modulate = Color(0.41215247, 0.41215247, 0.41215247, 1)
+scale = Vector2(20, 20)
+mesh = SubResource("SphereMesh_57qmd")
