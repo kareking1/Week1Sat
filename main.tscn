@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ytie3ufah3ip"]
 
 [ext_resource type="Texture2D" uid="uid://cbc4tkoxm1n1v" path="res://aesthetic-minimal-white-grid-pattern-wallpaper.jpg" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bjuqtpu7mfflc" path="res://player_char.tscn" id="2_0xm2m"]
 
 [node name="Node2D" type="Node2D" unique_id=288110616]
 
@@ -8,3 +9,6 @@
 position = Vector2(573, 340)
 scale = Vector2(0.192, 0.194)
 texture = ExtResource("1_ig7tw")
+
+[node name="PlayerChar" parent="." unique_id=437963434 instance=ExtResource("2_0xm2m")]
+position = Vector2(565, 331)

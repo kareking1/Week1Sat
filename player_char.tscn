@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bjuqtpu7mfflc"]
+
+[ext_resource type="Script" uid="uid://b4v5p72h1o6jq" path="res://Scripts/player_movement.gd" id="1_vtwlg"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bhunq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
+radius = 9.0
+height = 24.0
+
+[node name="PlayerChar" type="CharacterBody2D" unique_id=437963434]
+script = ExtResource("1_vtwlg")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=715533607]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(18.539997, 11.659999)
+mesh = SubResource("CapsuleMesh_bhunq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=404704236]
+shape = SubResource("CapsuleShape2D_bhunq")
