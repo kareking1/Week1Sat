@@ -21,3 +21,4 @@ func _physics_process(delta: float) -> void:
 	if velocity.length() > top_speed: velocity = velocity.limit_length(top_speed)
 	if no_input: velocity /= Vector2(friction, friction)
 	move_and_slide()
+	self.look_at(get_global_mouse_position())
