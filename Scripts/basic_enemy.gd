@@ -2,7 +2,7 @@ extends Area2D
 
 var PlayerNode: CharacterBody2D
 var angle: float = 0
-var speed = 4
+var speed = 2
 var damage = 2
 var health = 7
 var TargetsInRange = []
@@ -27,9 +27,11 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		body.take_damage(damage)
 		if not TargetsInRange.has(body): TargetsInRange.append(body)
-	
-
 
 func _on_body_exited(body: Node2D) -> void:
 	if TargetsInRange.has(body):
 		TargetsInRange.pop_at(TargetsInRange.find(body))
+
+func take_damage(amount: int):
+	health -= amount
+	if health <= 0: queue_free()
