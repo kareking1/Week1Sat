@@ -3,22 +3,24 @@ class_name  basic_enemy
 
 var PlayerNode: CharacterBody2D
 var angle: float = 0
-var speed = 2
+var speed = 325
+var acceleration = 450
 var damage = 2
 var health = 7
 var TargetsInRange = []
 var damage_cooldown = 0.5
 var cooldown_timer = 0
+var velocity = Vector2(0,0)
 
 func _ready() -> void:
 	PlayerNode = get_node("../PlayerChar")
 
 func _process(delta: float) -> void:
 	angle = position.angle_to_point(PlayerNode.position)
-	var movement_vector = Vector2.from_angle(angle)
-	look_at(movement_vector)
-	movement_vector.limit_length(speed)
-	translate(movement_vector)
+	rotation = angle
+	var target_velocity = Vector2.RIGHT.rotated(angle) * speed
+	velocity = velocity.move_toward(target_velocity, acceleration * delta)
+	translate(velocity * delta)
 	cooldown_timer += delta
 	if cooldown_timer >= damage_cooldown:
 		for target in TargetsInRange:

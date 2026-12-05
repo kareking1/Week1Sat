@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dgtu1lnf0eo4m" path="res://assets/suicide Drone.png" id="2_rwafm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
-radius = 19.0
+radius = 14.0
 
 [node name="BasicEnemy" type="Area2D" unique_id=1503949367 groups=["Enemy"]]
 script = ExtResource("1_naotq")
