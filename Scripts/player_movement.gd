@@ -7,6 +7,7 @@ var current_health = max_health
 @export var max_armor = 5
 var current_armor = 0
 var friction = 1.3
+var projectile = preload("res://projectile.tscn")
 
 func _ready() -> void:
 	pass
@@ -21,6 +22,7 @@ func _physics_process(delta: float) -> void:
 	if velocity.length() > top_speed: velocity = velocity.limit_length(top_speed)
 	if no_input: velocity /= Vector2(friction, friction)
 	move_and_slide()
+	self.look_at(get_global_mouse_position())
 
 func take_damage(amount: int):
 	if current_armor:
@@ -39,3 +41,12 @@ func take_damage(amount: int):
 func gain_armor(amount: int):
 	current_armor += amount
 	print(current_armor)
+	
+
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("shoot"):
+		var instance = projectile.instantiate()
+		get_parent().add_child(instance)
+		instance.position = $Marker2D.global_position
+		instance.rotation = $Marker2D.global_rotation

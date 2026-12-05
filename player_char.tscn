@@ -8,6 +8,8 @@
 radius = 9.0
 height = 24.0
 
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+
 [node name="PlayerChar" type="CharacterBody2D" unique_id=437963434]
 script = ExtResource("1_vtwlg")
 
@@ -18,3 +20,21 @@ mesh = SubResource("CapsuleMesh_bhunq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=404704236]
 shape = SubResource("CapsuleShape2D_bhunq")
+
+[node name="Weapon" type="MeshInstance2D" parent="." unique_id=1249559952]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(15, 0)
+rotation = 1.5707964
+scale = Vector2(5.88, 12.005)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1097425617]
+zoom = Vector2(2.525, 2.525)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=306502954]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1550972266]
+shape = SubResource("CapsuleShape2D_bhunq")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=711535951]
+position = Vector2(22, 0)
