@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b37kw0cl8bc2n"]
+
+[ext_resource type="Script" uid="uid://b55wp1aptkjfl" path="res://Scripts/shooty_enemy.gd" id="1_7r007"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_sn0t7"]
+radius = 9.9
+height = 19.8
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_riqys"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7r007"]
+
+[node name="BasicEnemy" type="Area2D" unique_id=1503949367 groups=["Enemy"]]
+script = ExtResource("1_7r007")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=987280344]
+modulate = Color(0.92629945, 2.5027991e-06, 1.540184e-06, 1)
+mesh = SubResource("SphereMesh_sn0t7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=406811768]
+shape = SubResource("CircleShape2D_riqys")
+
+[node name="Weapon" type="MeshInstance2D" parent="." unique_id=1934256880]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(15, 0)
+rotation = 1.5707964
+scale = Vector2(5.88, 12.005)
+mesh = SubResource("BoxMesh_7r007")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=884332425]
+position = Vector2(22, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
