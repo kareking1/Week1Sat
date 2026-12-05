@@ -16,18 +16,16 @@ func _ready() -> void:
 	PlayerNode = get_node("/root/Node2D/PlayerChar")
 
 func _process(delta: float) -> void:
-	PlayerNode = get_node(str(get_tree().root.get_path())+"/Node2D/PlayerChar")
-	if PlayerNode:
-		angle = position.angle_to_point(PlayerNode.position)
-		rotation = angle
-		var target_velocity = Vector2.RIGHT.rotated(angle) * speed
-		velocity = velocity.move_toward(target_velocity, acceleration * delta)
-		translate(velocity * delta)
-		cooldown_timer += delta
-		if cooldown_timer >= damage_cooldown:
-			for target in TargetsInRange:
-				target.take_damage(damage)
-			cooldown_timer = 0
+	angle = position.angle_to_point(PlayerNode.position)
+	rotation = angle
+	var target_velocity = Vector2.RIGHT.rotated(angle) * speed
+	velocity = velocity.move_toward(target_velocity, acceleration * delta)
+	translate(velocity * delta)
+	cooldown_timer += delta
+	if cooldown_timer >= damage_cooldown:
+		for target in TargetsInRange:
+			target.take_damage(damage)
+		cooldown_timer = 0
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
