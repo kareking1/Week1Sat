@@ -1,32 +1,65 @@
 [gd_scene format=3 uid="uid://bjuqtpu7mfflc"]
 
 [ext_resource type="Script" uid="uid://b4v5p72h1o6jq" path="res://Scripts/player_movement.gd" id="1_vtwlg"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_bhunq"]
+[ext_resource type="Texture2D" uid="uid://d213xl31pbbqe" path="res://assets/player.png" id="2_oe632"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
 radius = 9.0
 height = 24.0
 
-[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_oe632"]
+atlas = ExtResource("2_oe632")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uecfi"]
+atlas = ExtResource("2_oe632")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_so28d"]
+atlas = ExtResource("2_oe632")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqctn"]
+atlas = ExtResource("2_oe632")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6r1s"]
+atlas = ExtResource("2_oe632")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oe632")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uecfi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_so28d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqctn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6r1s")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}]
 
 [node name="PlayerChar" type="CharacterBody2D" unique_id=437963434]
 script = ExtResource("1_vtwlg")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=715533607]
-modulate = Color(0, 0, 0, 1)
-scale = Vector2(18.539997, 11.659999)
-mesh = SubResource("CapsuleMesh_bhunq")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=404704236]
 shape = SubResource("CapsuleShape2D_bhunq")
-
-[node name="Weapon" type="MeshInstance2D" parent="." unique_id=1249559952]
-self_modulate = Color(0, 0, 0, 1)
-position = Vector2(15, 0)
-rotation = 1.5707964
-scale = Vector2(5.88, 12.005)
-mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1097425617]
 zoom = Vector2(2.525, 2.525)
@@ -38,3 +71,7 @@ shape = SubResource("CapsuleShape2D_bhunq")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=711535951]
 position = Vector2(22, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=550288072]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"idle"
