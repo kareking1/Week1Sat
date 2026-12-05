@@ -22,7 +22,7 @@ func _physics_process(delta: float) -> void:
 	if velocity.length() > top_speed: velocity = velocity.limit_length(top_speed)
 	if no_input: velocity /= Vector2(friction, friction)
 	move_and_slide()
-	self.look_at(get_global_mouse_position())
+	look_at(get_global_mouse_position())
 
 func take_damage(amount: int):
 	if current_armor:
@@ -37,12 +37,11 @@ func take_damage(amount: int):
 		current_health -= amount
 	print(current_armor)
 	print(current_health)
+	if current_health <= 0: get_tree().reload_current_scene()
 
 func gain_armor(amount: int):
 	current_armor += amount
 	print(current_armor)
-	
-
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot"):
