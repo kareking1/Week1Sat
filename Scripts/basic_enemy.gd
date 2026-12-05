@@ -1,4 +1,5 @@
 extends Area2D
+class_name  basic_enemy
 
 var PlayerNode: CharacterBody2D
 var angle: float = 0
@@ -15,6 +16,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	angle = position.angle_to_point(PlayerNode.position)
 	var movement_vector = Vector2.from_angle(angle)
+	look_at(movement_vector)
 	movement_vector.limit_length(speed)
 	translate(movement_vector)
 	cooldown_timer += delta
